@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Caesar Cipher Tool</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Animated title */
+        h1 {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { font-size: 32px; }
+            50% { font-size: 40px; }
+            100% { font-size: 32px; }
+        }
+
+        /* Moving key */
+        .key-container {
+            width: 100%;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .key {
+            font-size: 30px;
+            position: relative;
+            animation: moveKey 5s linear infinite alternate;
+        }
+
+        @keyframes moveKey {
+            from { left: 0; }
+            to { left: 90%; }
+        }
+
+        .box {
+            background: white;
+            max-width: 600px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        input, textarea, button {
+            width: 90%;
+            padding: 10px;
+            margin: 8px 0;
+            font-size: 16px;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .instructions {
+            text-align: left;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🔐 Caesar Cipher Tool</h1>
+
+    <div class="key-container">
+        <div class="key">🔒🗝️ 🔒🔑 🔒🔑</div>
+    </div>
+
+    <div class="box">
+        <p>
+            <strong>Welcome 👋✨ to Simphiwe's secret world🌍🌍.</strong><br>
+            If you have your special code ready, be sure whether you want to
+            <strong>encrypt</strong> or <strong>decrypt</strong>.
+        </p>
+
+        <div class="instructions">
+            <strong>Instructions:</strong>
+            <ol>
+                <li>Enter your message in the message box.</li>
+                <li>Enter a numeric key (e.g. 3).</li>
+                <li>Click <strong>Encrypt</strong> or <strong>Decrypt</strong>.</li>
+                <li>Your result will appear below.</li>
+            </ol>
+        </div>
+
+        <textarea id="message" placeholder="Enter your message"></textarea>
+        <input type="number" id="key" placeholder="Enter key (number)">
+        <br>
+
+        <button onclick="encrypt()">Encrypt</button>
+        <button onclick="decrypt()">Decrypt</button>
+
+        <textarea id="output" placeholder="Output" readonly></textarea>
+    </div>
+
+    <script>
+        function caesarCipher(text, key) {
+            let result = "";
+
+            for (let char of text) {
+                if (char.match(/[a-z]/i)) {
+                    let base = char === char.toUpperCase() ? 65 : 97;
+                    result += String.fromCharCode(
+                        (char.charCodeAt(0) - base + key + 26) % 26 + base
+                    );
+                } else {
+                    result += char;
+                }
+            }
+            return result;
+        }
+
+        function encrypt() {
+            let message = document.getElementById("message").value;
+            let key = parseInt(document.getElementById("key").value);
+
+            if (!message || isNaN(key)) {
+                alert("Please enter a message and a numeric key");
+                return;
+            }
+
+            document.getElementById("output").value = caesarCipher(message, key);
+        }
+
+        function decrypt() {
+            let message = document.getElementById("message").value;
+            let key = parseInt(document.getElementById("key").value);
+
+            if (!message || isNaN(key)) {
+                alert("Please enter a message and a numeric key");
+                return;
+            }
+
+            document.getElementById("output").value = caesarCipher(message, -key);
+        }
+    </script>
+
+</body>
+</html>
